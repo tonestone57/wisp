@@ -520,7 +520,7 @@ static void wisp_ascii_tolower_rvv(const char *src, char *dst, size_t len) {
         vbool8_t ge_A = __riscv_vmsgeu_vx_u8m1_b8(chunk, 'A', vl);
         vbool8_t le_Z = __riscv_vmsleu_vx_u8m1_b8(chunk, 'Z', vl);
         vbool8_t is_upper = __riscv_vmand_mm_b8(ge_A, le_Z, vl);
-        vuint8m1_t lower = __riscv_vadd_vx_u8m1_m(is_upper, chunk, chunk, 32, vl);
+        vuint8m1_t lower = __riscv_vadd_vx_u8m1_mu(is_upper, chunk, chunk, 32, vl);
         __riscv_vse8_v_u8m1((uint8_t *)(dst + i), lower, vl);
         i += vl;
     }
@@ -626,7 +626,7 @@ static void wisp_ascii_toupper_rvv(const char *src, char *dst, size_t len) {
         vbool8_t ge_a = __riscv_vmsgeu_vx_u8m1_b8(chunk, 'a', vl);
         vbool8_t le_z = __riscv_vmsleu_vx_u8m1_b8(chunk, 'z', vl);
         vbool8_t is_lower = __riscv_vmand_mm_b8(ge_a, le_z, vl);
-        vuint8m1_t upper = __riscv_vsub_vx_u8m1_m(is_lower, chunk, chunk, 32, vl);
+        vuint8m1_t upper = __riscv_vsub_vx_u8m1_mu(is_lower, chunk, chunk, 32, vl);
         __riscv_vse8_v_u8m1((uint8_t *)(dst + i), upper, vl);
         i += vl;
     }
